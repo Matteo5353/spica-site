@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works - Spica</title>
+<meta name="description" content="How a Spica brief is made: the weather data, the plain rules for frost, heat, heavy rain and dry spells, the regions covered and how we check it.">
+<meta name="claude:search" content="How a Spica brief is made: the weather data, the plain rules for frost, heat, heavy rain and dry spells, the regions covered and how we check it. Part of a small static website with a warm paper visual style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3L2.5 11l7.3-2.2z" fill="var(--accent)"/></svg>
+      Spica
+    </a>
+    <nav aria-label="Pages">
+<a href="problem.html">Why now</a>
+<a href="product.html">How it works</a>
+<a href="alerts.html">Alerts</a>
+<a href="pilot.html">Test it</a>
+<a href="about.html">About</a>
+    </nav>
+  </header>
+  <main>
+
+  <div class="intro">
+    <h1>From regional weather to a page you can act on</h1>
+    <p class="lede">Pick a week of weather, change how your coffee is split between regions, and watch the brief change.</p>
+  </div>
+
+  <section style="padding:0 0 44px;border:0">
+    <div id="example"><div class="dash">
+      <div class="dash-bar">
+        <span class="badge-ill" style="margin:0">Illustrative · invented buyer, invented conditions</span>
+        <div class="scen" id="scen" role="group" aria-label="Scenario"></div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-main" id="rowsBox"></div>
+        <div class="dash-side" aria-live="polite">
+          <div class="out-big" style="margin-bottom:12px">
+            <div><div class="big" id="scoreOut">0.00</div><small>Exposure score, 0 to 1</small></div>
+            <div><div class="big" id="riskOut">0%</div><small>Volume at warning or above</small></div>
+          </div>
+          <div class="bar" id="bar" role="img" aria-label="Volume by condition level"></div>
+          <div class="legend">
+            <span><i class="lv0"></i>None</span><span><i class="lv1"></i>Watch</span><span><i class="lv2"></i>Warning</span><span><i class="lv3"></i>Severe</span>
+          </div>
+          <h4>Worth asking suppliers</h4>
+          <ul class="ask" id="askOut"></ul>
+          <h4>The brief</h4>
+          <pre class="brief" id="briefOut"></pre>
+          <button class="copy" id="copyBtn" type="button">Copy brief</button>
+          <span class="note" id="copyMsg" style="margin-left:8px"></span>
+        </div>
+      </div>
+    </div>
+    </div>
+    <p class="note">The conditions are invented for this example. Each level counts as none 0, watch 0.25, warning 0.6, severe 1, averaged by your share of volume. Dashed cells show the outlook.</p>
+  </section>
+
+  <div class="ed">
+    <h2>How a brief is made</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><div><b>Read the weather.</b> Temperature and rainfall for each region you buy from, past and forecast.</div></li>
+        <li><div><b>Apply the rules.</b> Frost, drought, heat and heavy rain each get a level from none to severe, and every level carries the rule that set it.</div></li>
+        <li><div><b>Match your supply.</b> You tell us your regions and rough shares, and the regional levels become a score for your whole supply.</div></li>
+        <li><div><b>Say who to ask.</b> For regions at warning or above, the brief suggests a question for the supplier there.</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="ed">
+    <h2>The rules today</h2>
+    <div class="body wide">
+      <p style="max-width:40em">Starting values, refined with coffee agronomists and by replaying past events. Frost levels come from each region's own record, because a fixed number such as 3 °C means different things in different places. The model adjusts the other levels from real outcomes.</p>
+      <div class="tscroll"><table class="t">
+        <thead><tr><th>Hazard</th><th>Looks at</th><th>Watch</th><th>Warning</th><th>Severe</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Frost</strong></td><td>Forecast minimum temperature, May to September, against that region's own winter nights (1991 to 2020)</td><td>coldest 4% of nights</td><td>coldest 1.5%</td><td>coldest 0.5%</td></tr>
+          <tr><td><strong>Drought</strong></td><td>Rain over 30 days against the same period in past years, in wet seasons</td><td>lowest 15%</td><td>lowest 10%</td><td>lowest 5%</td></tr>
+          <tr><td><strong>Heat</strong></td><td>Forecast daily maximum temperature</td><td>32.5 °C or more</td><td>34 °C or more</td><td>by probability</td></tr>
+          <tr><td><strong>Heavy rain</strong></td><td>Forecast rain in one day, with the chance of reaching the watch level</td><td>25 mm or more</td><td>50 mm or more</td><td>by probability</td></tr>
+          <tr><td><strong>Dry spell</strong></td><td>Very little rain forecast for 7 days after a dry fortnight (bulletin only, rule of thumb)</td><td>under 10 mm</td><td>under 3 mm</td><td>n/a</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="ed">
+    <h2>Regions today</h2>
+    <div class="body wide">
+      <p style="max-width:40em">Six Brazilian arabica regions are calibrated. Frost levels are the forecast minimums at which an alert fires, set from the coldest 4%, 1.5% and 0.5% of May to September nights in 1991 to 2020.</p>
+      <div class="tscroll"><table class="t"><thead><tr><th>Region</th><th>Watch</th><th>Warning</th><th>Severe</th></tr></thead><tbody>
+<tr><td><strong>Sul de Minas</strong></td><td>7.7 °C</td><td>6.5 °C</td><td>5.3 °C</td></tr>
+<tr><td><strong>Cerrado Mineiro</strong></td><td>9.8 °C</td><td>8.5 °C</td><td>7.4 °C</td></tr>
+<tr><td><strong>Alta Mogiana</strong></td><td>8.9 °C</td><td>7.6 °C</td><td>5.9 °C</td></tr>
+<tr><td><strong>Matas de Minas</strong></td><td>7.3 °C</td><td>6.4 °C</td><td>5.4 °C</td></tr>
+<tr><td><strong>Norte Pioneiro PR</strong></td><td>8.5 °C</td><td>6.7 °C</td><td>4.9 °C</td></tr>
+<tr><td><strong>Garça and Marília, SP</strong></td><td>9.4 °C</td><td>7.6 °C</td><td>5.7 °C</td></tr>
+</tbody></table></div>
+      <p class="note"><b>Also covered, not yet calibrated:</b> Brazil (7); Colombia (8); Costa Rica (2); Guatemala (2); Honduras (2); Nicaragua (1); El Salvador (1); Panama (1); Mexico (2); Jamaica (1); Peru (3); Bolivia (1); Ethiopia (3); Kenya (1); Tanzania (2); Uganda (2); Rwanda (1); Burundi (1); Côte d'Ivoire (1); Vietnam (3); Indonesia (5); China (1); India (1); Papua New Guinea (1); USA (1). These start with generic spread, and every message says so until the place has been checked against its own record. Until then, a cold alert there means "colder than usual for the season", not a forecast of frost damage. Frost levels for the ones that can frost are computed from 30 years of history on the first daily run. Robusta areas need their own rules. Another place? <a href="alerts.html#get">Tell us</a>.</p>
+    </div>
+  </div>
+
+  <div class="ed">
+    <h2>Data</h2>
+    <div class="body wide">
+      <div class="tscroll"><table class="t">
+        <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CHIRPS, ERA5</strong></td><td>Rainfall and temperature history: satellite and ground-station rainfall, and ECMWF reanalysis.</td></tr>
+          <tr><td><strong>Weather-institute stations</strong></td><td>Measured minimum temperatures from Brazil's national meteorological institute, to set and check frost levels.</td></tr>
+          <tr><td><strong>Open-Meteo, ECMWF open data</strong></td><td>Short-range forecasts and past forecasts. Open-Meteo is free for non-commercial use and used while testing; ECMWF open data (CC BY 4.0, commercial use allowed) is for paying pilots. Contains ECMWF open data.</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="ed">
+    <h2>How we check it</h2>
+    <div class="body">
+      <p><b>Plain rules, a reason for every flag.</b> Each flag comes from a threshold the brief prints next to it, so if you disagree you can see exactly what triggered it and tell us. That matters more to us than squeezing out accuracy with something nobody can inspect.</p>
+      <p><b>Replay.</b> In the winters of 2021 and 2025, the frost rule marked 18 of 19 cold nights (a minimum of 4 °C or lower) at three Minas Gerais stations at warning level or above. We are adding more years and regions.</p>
+      <p><b>Learning.</b> For each region and hazard, we start from a simple probability: how far the forecast is from the level that matters, given how far the forecast model has been off there. We then trained a correction on two years of real past forecasts (1 to 3 days ahead) compared with what happened. Every alert from now on is logged and checked against what followed.</p>
+      <p><b>Limits.</b> A brief is a monitoring tool. It does not estimate yield or price, and a flag tells you where to look first while your supplier tells you what is happening on the farm. Weather grids average out cold hollows, so on a frosty night they read warmer than the farm does, and we measure outcomes with a weather-model analysis, not a farm thermometer. We have not yet published a live record of alerts and outcomes, and will when it is long enough to mean something.</p>
+      <p><b>Next.</b> Calibrating thresholds with agronomists, and asking buyers whether a flag changed anything they did. Many buyers now hold plot-level locations for their coffee because of the EU deforestation regulation; if you do, we can place each supplier's weather more precisely.</p>
+    </div>
+  </div>
+
+  </main>
+  <footer>
+    <p><strong>Spica</strong> is an early-stage startup founded by Matteo Vio and Bhavish Nadar in Madrid. Suppliers, volumes and conditions in the examples on this site are invented.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts - Spica</title>
+<meta name="description" content="Example email alerts for frost, heat and heavy rain in coffee regions, and a form to ask for alerts for only your regions.">
+<meta name="claude:search" content="Example email alerts for frost, heat and heavy rain in coffee regions, and a form to ask for alerts for only your regions. Part of a small static website with a warm paper visual style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.alertgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:760px){.alertgrid{grid-template-columns:1fr}}
+.picker{display:flex;flex-direction:column;gap:10px}
+.picker button{font:500 15px var(--body);text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.picker button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-bg)}
+.picker i{width:12px;height:12px;border-radius:50%;flex:none}
+.phone{background:#E7DFD0;border:1px solid var(--line);border-radius:22px;padding:14px;max-width:380px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .phone{background:#1B1510}}
+.phone .bar{font:600 14px var(--body);color:var(--ink);padding:4px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:14px;display:flex;justify-content:space-between}
+.phone .bar span{font:400 12px var(--mono);color:var(--muted)}
+.bubble{background:var(--panel);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap}
+.bubble b{font-weight:700}
+.bubble .t{display:block;text-align:right;font:12px var(--mono);color:var(--muted);margin-top:6px}
+.lvl{display:inline-block;font:600 12px var(--mono);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.lvl.l0{background:var(--none-bg);color:var(--none)}.lvl.l1{background:var(--watch-bg);color:var(--watch)}.lvl.l2{background:var(--warning-bg);color:var(--warning)}.lvl.l3{background:var(--severe-bg);color:var(--severe)}
+.picker i.l0{background:var(--none)}.picker i.l1{background:var(--watch)}.picker i.l2{background:var(--warning)}.picker i.l3{background:var(--severe)}
+.form{display:grid;gap:14px;max-width:640px}
+.form label.f{display:grid;gap:5px;font:500 14px var(--body);color:var(--ink)}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{font:400 15px var(--body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}
+.form fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.form legend{font:600 14px var(--body);padding:0 6px}
+.rg{display:grid;grid-template-columns:auto 1fr 130px;gap:10px;align-items:center;font:400 15px var(--body)}
+.rg .sh{padding:8px 10px}
+.chk{display:flex;gap:8px;align-items:center;font:400 15px var(--body)}
+.out{font:400 13px var(--mono);white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;max-width:680px;margin-top:12px}
+.err{color:var(--severe);font:500 14px var(--body)}
+.hint{color:var(--muted);font:400 13px var(--body)}.lg{font:600 14px var(--body);margin-bottom:2px}.after{margin-top:18px}.cty{border-top:1px solid var(--line);padding:6px 0}.cty summary{cursor:pointer;font:600 15px var(--body);padding:4px 0}.cty .rg{margin:6px 0 6px 10px}.phone .bar{height:auto;display:flex;justify-content:space-between;align-items:center;background:none;border-radius:0;overflow:visible;margin:0 0 8px;padding:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3L2.5 11l7.3-2.2z" fill="var(--accent)"/></svg>
+      Spica
+    </a>
+    <nav aria-label="Pages">
+<a href="problem.html">Why now</a>
+<a href="product.html">How it works</a>
+<a href="alerts.html">Alerts</a>
+<a href="pilot.html">Test it</a>
+<a href="about.html">About</a>
+    </nav>
+  </header>
+  <main>
+
+  <div class="intro">
+    <h1>A short message when something changes</h1>
+    <p class="lede">The brief is the weekly picture. An alert is the nudge in between: one short email when a region you buy from moves up a level, in words anyone on your team can read in ten seconds.</p>
+  </div>
+
+  <div class="ed">
+    <h2>An example alert</h2>
+    <div class="body wide">
+      <p style="max-width:40em"><span class="badge-ill" style="margin:0">Illustrative · invented buyer, invented conditions</span></p>
+      <p style="max-width:40em">Pick a situation and see the message.</p>
+      <div class="alertgrid">
+        <div class="picker" id="pick" role="group" aria-label="Situation"></div>
+        <div class="phone" aria-live="polite">
+          <div class="bar">Spica alerts <span>example</span></div>
+          <div class="bubble" id="msg"></div>
+        </div>
+      </div>
+      <p class="note">Every alert says what happened, where, how much of your supply it touches, who to ask and why it fired. Monitoring only. Not a forecast of yield or price.</p>
+    </div>
+  </div>
+
+  <div class="ed">
+    <h2>How it works</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><div><b>Tell us your regions.</b> Where you buy and roughly how much, in the form below.</div></li>
+        <li><div><b>Choose when to hear from us.</b> Only at warning or above, or also at watch. Quiet weeks stay quiet.</div></li>
+        <li><div><b>Get a text and an email.</b> Short, with the reason, how much of your volume it touches and a suggested question for the supplier. Each alert is sent once, and again only if it gets worse.</div></li>
+        <li><div><b>Reply if it was wrong.</b> A flag that did not match what your supplier saw tells us how to adjust the rule.</div></li>
+      </ol>
+      <p class="after">The alert system is built and being tested. It covers frost, heat and heavy rain for the 60 coffee regions in 25 countries listed on <a href="product.html">How it works</a>. Nothing on this page sends a message, and we have not yet published a live record of alerts and what followed.</p>
+    </div>
+  </div>
+
+  <div class="ed" id="get">
+    <h2>Get alerts for your regions</h2>
+    <div class="body wide">
+      <p class="hint" style="max-width:44em">Nothing is sent or stored from this page. Fill in the form, copy the request it writes and send it to us. We read each request and set it up by hand, and alerts start when your pilot starts.</p>
+      <form class="form" id="f" autocomplete="off">
+      <label class="f">Your name<input type="text" id="nm" required></label>
+      <label class="f">Company<input type="text" id="co"></label>
+      <label class="f">Your role<input type="text" id="ro" placeholder="e.g. green coffee buyer"></label>
+      <label class="f">Email for alerts<input type="email" id="em" required></label>
+      <label class="f">Mobile number (optional, text alerts are not active yet)<input type="tel" id="ph" placeholder="+34 600 000 000"></label>
+      <fieldset><div class="lg">Where do you buy from, and roughly what share of your volume?</div><details class="cty"><summary>Brazil <span class="hint">(13)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Sul de Minas"><span>Sul de Minas</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Sul de Minas" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Cerrado Mineiro"><span>Cerrado Mineiro</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Cerrado Mineiro" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Alta Mogiana"><span>Alta Mogiana</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Alta Mogiana" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Matas de Minas"><span>Matas de Minas</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Matas de Minas" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Norte Pioneiro PR"><span>Norte Pioneiro PR</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Norte Pioneiro PR" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Garca-Marilia SP"><span>Garça and Marília, SP</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Garca-Marilia SP" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Espírito Santo (conilon)"><span>Espírito Santo (conilon)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Espírito Santo (conilon)" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Rondônia"><span>Rondônia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Rondônia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Bahia (Planalto)"><span>Bahia (Planalto)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Bahia (Planalto)" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Bahia (Cerrado, Barreiras)"><span>Bahia (Cerrado, Barreiras)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Bahia (Cerrado, Barreiras)" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Caparaó (MG/ES)"><span>Caparaó (MG/ES)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Caparaó (MG/ES)" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Mantiqueira (MG/SP)"><span>Mantiqueira (MG/SP)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Mantiqueira (MG/SP)" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Espírito Santo (arabica highlands)"><span>Espírito Santo (arabica highlands)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Espírito Santo (arabica highlands)" disabled></label></details><details class="cty"><summary>Colombia <span class="hint">(8)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Huila"><span>Huila</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Huila" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Nariño"><span>Nariño</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Nariño" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Cauca"><span>Cauca</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Cauca" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Tolima"><span>Tolima</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Tolima" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Eje Cafetero (Caldas, Risaralda, Quindío)"><span>Eje Cafetero (Caldas, Risaralda, Quindío)</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Eje Cafetero (Caldas, Risaralda, Quindío)" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Antioquia"><span>Antioquia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Antioquia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Santander"><span>Santander</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Santander" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Sierra Nevada de Santa Marta"><span>Sierra Nevada de Santa Marta</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Sierra Nevada de Santa Marta" disabled></label></details><details class="cty"><summary>Costa Rica <span class="hint">(2)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Tarrazú, Costa Rica"><span>Tarrazú, Costa Rica</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Tarrazú, Costa Rica" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Central Valley, Costa Rica"><span>Central Valley, Costa Rica</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Central Valley, Costa Rica" disabled></label></details><details class="cty"><summary>Guatemala <span class="hint">(2)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Huehuetenango, Guatemala"><span>Huehuetenango, Guatemala</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Huehuetenango, Guatemala" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Antigua, Guatemala"><span>Antigua, Guatemala</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Antigua, Guatemala" disabled></label></details><details class="cty"><summary>Honduras <span class="hint">(2)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Marcala, Honduras"><span>Marcala, Honduras</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Marcala, Honduras" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Santa Bárbara, Honduras"><span>Santa Bárbara, Honduras</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Santa Bárbara, Honduras" disabled></label></details><details class="cty"><summary>Nicaragua <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Jinotega, Nicaragua"><span>Jinotega, Nicaragua</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Jinotega, Nicaragua" disabled></label></details><details class="cty"><summary>El Salvador <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Apaneca-Ilamatepec, El Salvador"><span>Apaneca-Ilamatepec, El Salvador</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Apaneca-Ilamatepec, El Salvador" disabled></label></details><details class="cty"><summary>Panama <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Boquete, Panama"><span>Boquete, Panama</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Boquete, Panama" disabled></label></details><details class="cty"><summary>Mexico <span class="hint">(2)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Chiapas, Mexico"><span>Chiapas, Mexico</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Chiapas, Mexico" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Veracruz, Mexico"><span>Veracruz, Mexico</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Veracruz, Mexico" disabled></label></details><details class="cty"><summary>Jamaica <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Blue Mountains, Jamaica"><span>Blue Mountains, Jamaica</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Blue Mountains, Jamaica" disabled></label></details><details class="cty"><summary>Peru <span class="hint">(3)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Cajamarca, Peru"><span>Cajamarca, Peru</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Cajamarca, Peru" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Chanchamayo (Junín), Peru"><span>Chanchamayo (Junín), Peru</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Chanchamayo (Junín), Peru" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Cusco (La Convención), Peru"><span>Cusco (La Convención), Peru</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Cusco (La Convención), Peru" disabled></label></details><details class="cty"><summary>Bolivia <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Yungas, Bolivia"><span>Yungas, Bolivia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Yungas, Bolivia" disabled></label></details><details class="cty"><summary>Ethiopia <span class="hint">(3)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Sidamo and Yirgacheffe, Ethiopia"><span>Sidamo and Yirgacheffe, Ethiopia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Sidamo and Yirgacheffe, Ethiopia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Jimma, Ethiopia"><span>Jimma, Ethiopia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Jimma, Ethiopia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Harrar, Ethiopia"><span>Harrar, Ethiopia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Harrar, Ethiopia" disabled></label></details><details class="cty"><summary>Kenya <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Central Highlands (Nyeri), Kenya"><span>Central Highlands (Nyeri), Kenya</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Central Highlands (Nyeri), Kenya" disabled></label></details><details class="cty"><summary>Tanzania <span class="hint">(2)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Mbeya and Mbozi, Tanzania"><span>Mbeya and Mbozi, Tanzania</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Mbeya and Mbozi, Tanzania" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Kilimanjaro, Tanzania"><span>Kilimanjaro, Tanzania</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Kilimanjaro, Tanzania" disabled></label></details><details class="cty"><summary>Uganda <span class="hint">(2)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Mount Elgon, Uganda"><span>Mount Elgon, Uganda</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Mount Elgon, Uganda" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Western Uganda"><span>Western Uganda</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Western Uganda" disabled></label></details><details class="cty"><summary>Rwanda <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Huye and Nyamasheke, Rwanda"><span>Huye and Nyamasheke, Rwanda</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Huye and Nyamasheke, Rwanda" disabled></label></details><details class="cty"><summary>Burundi <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Kayanza, Burundi"><span>Kayanza, Burundi</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Kayanza, Burundi" disabled></label></details><details class="cty"><summary>Côte d'Ivoire <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Daloa, Côte d'Ivoire"><span>Daloa, Côte d'Ivoire</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Daloa, Côte d'Ivoire" disabled></label></details><details class="cty"><summary>Vietnam <span class="hint">(3)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Dak Lak, Vietnam"><span>Dak Lak, Vietnam</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Dak Lak, Vietnam" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Lam Dong, Vietnam"><span>Lam Dong, Vietnam</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Lam Dong, Vietnam" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Gia Lai, Vietnam"><span>Gia Lai, Vietnam</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Gia Lai, Vietnam" disabled></label></details><details class="cty"><summary>Indonesia <span class="hint">(5)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Lampung, Indonesia"><span>Lampung, Indonesia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Lampung, Indonesia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="South Sumatra, Indonesia"><span>South Sumatra, Indonesia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in South Sumatra, Indonesia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Gayo (Aceh), Indonesia"><span>Gayo (Aceh), Indonesia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Gayo (Aceh), Indonesia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="Toraja (Sulawesi), Indonesia"><span>Toraja (Sulawesi), Indonesia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Toraja (Sulawesi), Indonesia" disabled></label><label class="rg"><input type="checkbox" name="rg" value="East Java, Indonesia"><span>East Java, Indonesia</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in East Java, Indonesia" disabled></label></details><details class="cty"><summary>China <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Pu'er (Yunnan), China"><span>Pu'er (Yunnan), China</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Pu'er (Yunnan), China" disabled></label></details><details class="cty"><summary>India <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Chikmagalur and Coorg, India"><span>Chikmagalur and Coorg, India</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Chikmagalur and Coorg, India" disabled></label></details><details class="cty"><summary>Papua New Guinea <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Western Highlands, Papua New Guinea"><span>Western Highlands, Papua New Guinea</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Western Highlands, Papua New Guinea" disabled></label></details><details class="cty"><summary>USA <span class="hint">(1)</span></summary><label class="rg"><input type="checkbox" name="rg" value="Kona, Hawaii"><span>Kona, Hawaii</span><input class="sh" type="number" min="0" max="100" step="1" placeholder="% of volume" aria-label="Share of volume in Kona, Hawaii" disabled></label></details><label class="f" style="margin-top:6px">Another place (name, and latitude and longitude if you know them)<input type="text" id="oth" placeholder="e.g. Poços de Caldas, -21.80, -46.57, 10%"></label>
+      </fieldset>
+      <fieldset><div class="lg">What should we watch?</div>
+        <label class="chk"><input type="checkbox" name="hz" value="frost" checked> Frost</label>
+        <label class="chk"><input type="checkbox" name="hz" value="heat" checked> Heat</label>
+        <label class="chk"><input type="checkbox" name="hz" value="rain" checked> Heavy rain</label>
+        <label class="chk"><input type="checkbox" name="hz" value="dry"> Dry spells (weekly bulletin only)</label>
+      </fieldset>
+      <label class="f">When should we message you?<select id="lv"><option value="1">From watch level up (more messages)</option><option value="2">Only at warning level and above</option></select></label>
+      <label class="f">Language<select id="lg"><option>English</option><option>Português</option><option>Español</option></select></label>
+      <label class="chk"><input type="checkbox" id="ok"> I agree that you use these details only to set up my alerts and contact me about them.</label>
+      <p class="err" id="err" role="alert"></p>
+      <p><button class="btn" type="submit">Write my request</button></p>
+    </form>
+      <div id="res" hidden>
+      <h3>Your request</h3>
+      <p class="hint">Copy this and send it to us on WhatsApp or as a text message (the number is just below).</p>
+      <div class="out" id="txt"></div>
+      <p style="margin-top:12px"><button class="btn" type="button" id="cp">Copy request</button> <span class="hint" id="cm"></span></p>
+    </div>
+      <p id="contactLine" class="after"></p>
+    </div>
+  </div>
+
+  </main>
+  <footer>
+    <p><strong>Spica</strong> is an early-stage startup founded by Matteo Vio and Bhavish Nadar in Madrid. Suppliers, volumes and conditions in the examples on this site are invented.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var S=[
+   {k:"Frost, severe",l:3,m:"<span class=\"lvl l3\">SEVERE · FROST</span>\n<b>Sul de Minas</b>, Brazil\nForecast low of 1 °C on Thursday night. That is among the coldest 0.5% of winter nights here.\n\n<b>Your exposure:</b> 35% of your volume.\n<b>Worth asking:</b> Supplier A. How much of the crop is still on the tree, and could shipping dates move?\n\n<i>Why: forecast minimum compared with this region's own winter record.</i>"},
+   {k:"Frost, watch",l:1,m:"<span class=\"lvl l1\">WATCH · FROST</span>\n<b>Cerrado Mineiro</b>, Brazil\nForecast low of 4 °C on Monday night. Cold for this region, not yet at warning.\n\n<b>Your exposure:</b> 25% of your volume.\nNo action needed. We will message you again if it gets colder."},
+   {k:"Drought, warning",l:2,m:"<span class=\"lvl l2\">WARNING · DRY</span>\n<b>Huila</b>, Colombia\nRain over the last 30 days is among the lowest 10% for this time of year.\n\n<b>Your exposure:</b> 25% of your volume.\n<b>Worth asking:</b> Supplier C. How are the trees coming into flowering?\n\n<i>Why: 30-day rain compared with the same weeks in past years.</i>"},
+   {k:"Heat, watch",l:1,m:"<span class=\"lvl l1\">WATCH · HEAT</span>\n<b>Eje Cafetero</b>, Colombia\nTwo days of 34 °C or more in the coming week.\n\n<b>Your exposure:</b> 15% of your volume.\nNo action needed yet."},
+   {k:"Heavy rain, warning",l:2,m:"<span class=\"lvl l2\">WARNING · HEAVY RAIN</span>\n<b>Sul de Minas</b>, Brazil\nForecast 55 mm in one day on Wednesday. Chance of 25 mm or more: 95%.\n\n<b>Your exposure:</b> 40% of your volume.\n<b>Worth asking:</b> Supplier A. Is harvest, drying or road access affected?\n\n<i>Why: forecast daily rain compared with this region's heavy-rain levels.</i>"},
+   {k:"All clear",l:0,m:"<span class=\"lvl l0\">NO CHANGE</span>\nAll four of your regions are at none this week. Next brief on Monday.\n\nYou only hear from us between briefs when a region moves up a level."}
+  ];
+  var pick=document.getElementById("pick"), msg=document.getElementById("msg");
+  function show(i){
+    msg.innerHTML=S[i].m+'<span class="t">example</span>';
+    [].forEach.call(pick.children,function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+  }
+  S.forEach(function(s,i){
+    var b=document.createElement("button"); b.type="button";
+    b.innerHTML='<i class="l'+s.l+'"></i>'+s.k;
+    b.addEventListener("click",function(){show(i)});
+    pick.appendChild(b);
+  });
+  show(0);
+})();
+</script>
+<script>
+(function(){
+ var f=document.getElementById("f"),err=document.getElementById("err");
+ [].forEach.call(document.querySelectorAll('input[name=rg]'),function(c){c.addEventListener("change",function(){var s=c.parentNode.querySelector(".sh");s.disabled=!c.checked;if(!c.checked)s.value="";})});
+ f.addEventListener("submit",function(e){e.preventDefault();err.textContent="";
+  var v=function(id){return document.getElementById(id).value.trim()};
+  var regs=[];[].forEach.call(document.querySelectorAll('input[name=rg]:checked'),function(c){var s=c.parentNode.querySelector(".sh").value;regs.push({region:c.value,share_pct:s===""?null:Number(s)})});
+  var oth=v("oth");
+  if(!v("nm")||!v("em")){err.textContent="Please add your name and email.";return}
+  if(!regs.length&&!oth){err.textContent="Please choose at least one region, or describe another place.";return}
+  var tot=regs.reduce(function(a,r){return a+(r.share_pct||0)},0);
+  if(tot>100){err.textContent="The shares add up to more than 100%. Please check them.";return}
+  if(!document.getElementById("ok").checked){err.textContent="Please tick the box to agree.";return}
+  var hz=[].map.call(document.querySelectorAll('input[name=hz]:checked'),function(c){return c.value});
+  var req={name:v("nm"),company:v("co"),role:v("ro"),email:v("em"),phone:v("ph"),regions:regs,other_place:oth,hazards:hz,min_level:Number(v("lv")),language:v("lg")};
+  var lines=["SPICA ALERT REQUEST","Name: "+req.name,"Company: "+(req.company||"-")+" ("+(req.role||"role not given")+")","Email: "+req.email,"Mobile: "+(req.phone||"-"),
+   "Regions: "+(regs.map(function(r){return r.region+" "+(r.share_pct==null?"(share not given)":r.share_pct+"%")}).join(", ")||"-"),"Other place: "+(oth||"-"),
+   "Watch: "+hz.join(", "),"Message me: "+(req.min_level===2?"warning and above":"from watch level"),"Language: "+req.language,"","SPICA-REQUEST-JSON: "+JSON.stringify(req)];
+  document.getElementById("txt").textContent=lines.join("\n");document.getElementById("res").hidden=false;document.getElementById("res").scrollIntoView({behavior:"smooth"});});
+ document.getElementById("cp").addEventListener("click",function(){var t=document.getElementById("txt").textContent,m=document.getElementById("cm");
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copied."},function(){m.textContent="Select the text above to copy it."})}catch(x){m.textContent="Select the text above to copy it."}});
+})();
+</script>
+</body>
+</html>
