@@ -1,7 +1,8 @@
 
 // Set this to show an email address in the contact line. Left empty, the page asks people to contact whoever shared it.
 var CONTACT_EMAIL = "";
-var CONTACT_PHONE = "+39 392 0157823";
+var CONTACT_PHONE = "";
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/matteovio04@gmail.com";
 
 var NAMES = ["None","Watch","Warning","Severe"];
 var WEIGHT = [0, 0.25, 0.6, 1];
@@ -135,7 +136,7 @@ if(document.getElementById("copyBtn")) document.getElementById("copyBtn").addEve
 
 (function(){
   var el = document.getElementById("contactLine"); if(!el) return;
-  el.textContent = CONTACT_EMAIL ? "To ask for early access, write to " + CONTACT_EMAIL + "." : CONTACT_PHONE ? "To take part or ask for early access, send Matteo a message (WhatsApp or text) on " + CONTACT_PHONE + "." : "To take part or ask for early access, tell Matteo or Bhavish, whoever shared this page with you.";
+  el.textContent = CONTACT_EMAIL ? "To ask for early access, write to " + CONTACT_EMAIL + "." : CONTACT_PHONE ? "To take part or ask for early access, send Matteo a message (WhatsApp or text) on " + CONTACT_PHONE + "." : "To take part or ask for early access, fill in the request form above.";
 })();
 
 build(); update();
