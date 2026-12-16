@@ -110,13 +110,13 @@
       </fieldset>
       <label class="f">When should we message you?<select id="lv"><option value="1">From watch level up (more messages)</option><option value="2">Only at warning level and above</option></select></label>
       <label class="f">Language<select id="lg"><option>English</option><option>Português</option><option>Español</option></select></label>
-      <label class="chk"><input type="checkbox" id="ok"> I agree that you use these details only to set up my alerts and contact me about them.</label>
+      <label class="chk"><input type="checkbox" id="ok"> I agree that you use these details only to set up my alerts and contact me about them. The request is sent to us by email through a form service (FormSubmit).</label>
       <p class="err" id="err" role="alert"></p>
-      <p><button class="btn" type="submit">Write my request</button></p>
+      <p><button class="btn" type="submit" id="sendbtn">Send my request</button><input type="text" id="hny" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"></p>
     </form>
       <div id="res" hidden>
       <h3>Your request</h3>
-      <p class="hint">Copy this and send it to us on WhatsApp or as a text message (the number is just below).</p>
+      <p class="hint" id="rh"></p>
       <div class="out" id="txt"></div>
       <p style="margin-top:12px"><button class="btn" type="button" id="cp">Copy request</button> <span class="hint" id="cm"></span></p>
     </div>
@@ -172,7 +172,13 @@
   var lines=["SPICA ALERT REQUEST","Name: "+req.name,"Company: "+(req.company||"-")+" ("+(req.role||"role not given")+")","Email: "+req.email,"Mobile: "+(req.phone||"-"),
    "Regions: "+(regs.map(function(r){return r.region+" "+(r.share_pct==null?"(share not given)":r.share_pct+"%")}).join(", ")||"-"),"Other place: "+(oth||"-"),
    "Watch: "+hz.join(", "),"Message me: "+(req.min_level===2?"warning and above":"from watch level"),"Language: "+req.language,"","SPICA-REQUEST-JSON: "+JSON.stringify(req)];
-  document.getElementById("txt").textContent=lines.join("\n");document.getElementById("res").hidden=false;document.getElementById("res").scrollIntoView({behavior:"smooth"});});
+  var txt=lines.join("\n"),btn=document.getElementById("sendbtn"),done=function(msg,ok){document.getElementById("txt").textContent=txt;document.getElementById("txt").hidden=ok;document.getElementById("cp").parentNode.hidden=ok;document.getElementById("rh").textContent=msg;document.getElementById("res").hidden=false;document.getElementById("res").scrollIntoView({behavior:"smooth"});};
+  if(document.getElementById("hny").value){return}
+  btn.disabled=true;btn.textContent="Sending...";
+  fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:"Spica request: "+req.name+(req.company?" ("+req.company+")":""),_template:"table",_captcha:"false",name:req.name,company:req.company,role:req.role,email:req.email,phone:req.phone,regions:regs.map(function(r){return r.region+" "+(r.share_pct==null?"":r.share_pct+"%")}).join(", "),other_place:oth,hazards:hz.join(", "),message_me:(req.min_level===2?"warning and above":"from watch level"),language:req.language,request_json:JSON.stringify(req)})})
+   .then(function(r){return r.json()}).then(function(j){if(j.success==="true"||j.success===true){done("Thank you. We received your request and will write to you at "+req.email+".",true);f.reset()}else{throw 0}})
+   .catch(function(){done("We could not send this automatically. Copy the text below and send it to us (contact details at the end of this page).",false)})
+   .then(function(){btn.disabled=false;btn.textContent="Send my request"});});
  document.getElementById("cp").addEventListener("click",function(){var t=document.getElementById("txt").textContent,m=document.getElementById("cm");
   try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copied."},function(){m.textContent="Select the text above to copy it."})}catch(x){m.textContent="Select the text above to copy it."}});
 })();
